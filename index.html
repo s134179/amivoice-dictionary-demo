@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmiVoice再建デモ</title><style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:auto;padding:20px;line-height:1.6;color:#222}section{border:1px solid #ccc;border-radius:12px;padding:16px;margin:16px 0}
+canvas{width:100%;height:auto}textarea,input,select{width:100%;box-sizing:border-box;padding:8px;margin:4px 0}button{padding:8px 14px;margin:4px}pre{white-space:pre-wrap;background:#f5f5f5;padding:12px}.note{color:#555;font-size:.92em}
+</style></head><body>
+<h1>音から辞書を選ぶまで</h1>
+<p>記事の実験で凍結した定義のまま、あなたの音声で発話ゲートG0〜G3を計算し、文法から辞書を選びます。実測数字の再現ではなく、操作用デモです。</p>
+<section><h2>1. 音声と発話分離</h2>
+<input id="file" type="file" accept="audio/*">
+<button id="sample">AI音声サンプルを使う</button><label><input id="noise" type="checkbox" style="width:auto"> 薄い背景音を重ねる</label>
+<p class="note">サンプルはAI音声で新規作成した操作用音声です（著者の声・実験素材ではありません）。前後2秒の間があります。背景音はブラウザ内で決定的に生成します。音声は、実APIボタンを押すまで送信されません。</p>
+<p id="info"></p><canvas id="cv" width="1000" height="380"></canvas><pre id="gates"></pre></section>
+<section><h2>2. 文章化と辞書判定</h2>
+<p>認識結果や試したい文章を貼ってください。</p>
+<textarea id="text" rows="4" placeholder="例：この無血設問は不滅済みで、生息性の条件を満たしています。数を求めて確認します。"></textarea>
+<label>URL（任意）<input id="url"></label><label>シーン（任意）<select id="scene"><option value="">なし</option><option>技術検討</option><option>資料作成</option><option>日常</option></select></label>
+<button id="judge">文法判定と辞書選択</button><pre id="decision"></pre>
+<hr><p><b>自分の短命キーで実APIも試す：</b>通常のAPIキーや、APIキー発行権限のあるキーは絶対に入れないでください。公式のAPIキー発行APIで、2パスに足りる短い有効期限（目安5分）と、可能なら接続元IP制限を付けたキーだけを使ってください。省略時の期限は30秒で、第2パスの接続前に切れる可能性があります。</p>
+<p class="note">このページはキーを発行せず、短命かどうかも判定できません。キーは保存せず、実行開始時に入力欄を空にします。キーと音声の送信先は、ボタンを押したときのAmiVoice公式WebSocket（wss://acp-api.amivoice.com/v1/nolog/）だけです。ただし、ブラウザで動くコードである以上、実行中のメモリにはキーが存在します。埋め込み先の環境を信頼できない場合は、コードを手元へ持ってきて実行してください。辞書はアカウントへ登録せず、セッション単語指定 profileWords で第2パスにだけ渡します。</p>
+<p><a href="https://docs.amivoice.com/amivoice-api/manual/issue-api-key-with-api" target="_blank" rel="noopener noreferrer">公式：APIキー発行API</a></p>
+<label><input id="shortkey" type="checkbox" style="width:auto"> 有効期限つきの短命キーで、通常キー・発行権限つきキーではないことを確認した</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="短命APIキー">
+<button id="run">実APIで第1パス→辞書選択→第2パス</button><pre id="log"></pre>
+</section>
+<section><h2>3. 結果の読み方</h2><p>キーなしでは、選ばれる辞書と理由までを表示し、認識結果は作りません。短命キーを入れて実APIボタンを押した場合だけ、同じ音声を辞書なしと辞書つきで実際に認識します。daily辞書の地名は架空の「青空町」「夢野市」で、実測時の語彙そのものではありません。</p></section>
+<script src="index.js"></script></body></html>
