@@ -15,7 +15,7 @@ canvas{width:100%;height:auto}textarea,input,select{width:100%;box-sizing:border
 <textarea id="text" rows="4" placeholder="例：この無血設問は不滅済みで、生息性の条件を満たしています。数を求めて確認します。"></textarea>
 <label>URL（任意）<input id="url"></label><label>シーン（任意）<select id="scene"><option value="">なし</option><option>技術検討</option><option>資料作成</option><option>日常</option></select></label>
 <button id="judge">文法判定と辞書選択</button><pre id="decision"></pre>
-<hr><p><b>自分の短命キーで実APIも試す：</b>通常のAPIキーや、APIキー発行権限のあるキーは絶対に入れないでください。有効期限と、可能なら接続元IP制限を付けたキーだけを使ってください。マイページでは期間を分単位では選べず、最短は1時間でした（2026年12月13日に確認）。公式のAPIキー発行APIで発行する場合は、epi で2パスに足りる期限を指定してください。epi を省略すると30秒になり、第2パスの接続前に切れる可能性があります。省略時の期限は30秒で、第2パスの接続前に切れる可能性があります。</p>
+<hr><p><b>自分の短命キーで実APIも試す：</b>通常のAPIキーや、APIキー発行権限のあるキーは絶対に入れないでください。有効期限と、可能なら接続元IP制限を付けたキーだけを使ってください。マイページでは期間を分単位では選べず、最短は1時間でした。公式のAPIキー発行APIで発行する場合は、epi で2パスに足りる期限を指定してください。epi を省略すると30秒になり、第2パスの接続前に切れる可能性があります。省略時の期限は30秒で、第2パスの接続前に切れる可能性があります。</p>
 <p class="note">このページはキーを発行せず、短命かどうかも判定できません。キーは保存せず、実行開始時に入力欄を空にします。キーと音声の送信先は、ボタンを押したときのAmiVoice公式WebSocket（wss://acp-api.amivoice.com/v1/nolog/）だけです。ただし、ブラウザで動くコードである以上、実行中のメモリにはキーが存在します。埋め込み先の環境を信頼できない場合は、コードを手元へ持ってきて実行してください。辞書はアカウントへ登録せず、セッション単語指定 profileWords で第2パスにだけ渡します。</p>
 <p><a href="https://docs.amivoice.com/amivoice-api/manual/issue-api-key-with-api" target="_blank" rel="noopener noreferrer">公式：APIキー発行API</a></p>
 <label><input id="shortkey" type="checkbox" style="width:auto"> 有効期限つきの短命キーで、通常キー・発行権限つきキーではないことを確認した</label>
